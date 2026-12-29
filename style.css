@@ -1,0 +1,87 @@
+/* Change these colours to restyle the whole site */
+:root {
+  --main: #ff5c26;
+  --ink: #1c1512;
+  --soft: #fff0ea;
+  --paper: #ffffff;
+  --muted: #64554e;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 32px; }
+h3 { font-size: 21px; }
+
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+section { padding-block: clamp(48px, 7vw, 88px); }
+
+/* Top of the page */
+.top { background: var(--main); overflow: hidden; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-block: 16px; }
+nav a { padding-block: 9px; font-weight: 600; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.hero-text { padding-block: 40px 72px; }
+h1 { font-size: clamp(44px, 7vw, 84px); line-height: 0.98; font-weight: 800; letter-spacing: -0.02em; }
+.hero-text p { font-size: 20px; max-width: 32em; margin-block: 24px 32px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.button {
+  padding: 12px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button.solid { background: var(--ink); color: var(--paper); }
+.hero svg { display: block; width: 100%; height: auto; align-self: end; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 20px;
+  background: var(--soft);
+  border-radius: 6px;
+  color: var(--muted);
+  overflow: hidden;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.meta { color: var(--muted); margin-block: 6px 12px; }
+
+/* Experience */
+.tint { background: var(--soft); }
+.job { display: grid; grid-template-columns: 220px 1fr; gap: 8px 40px; padding-block: 24px; border-top: 1px solid #e3c9be; }
+.job > p { color: var(--muted); }
+.job ul { padding-left: 20px; margin-top: 10px; max-width: 65ch; }
+
+/* Skills and education */
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; }
+dl { margin: 0; }
+dt { font-weight: 700; }
+dd { margin: 0 0 18px; }
+.columns p + p { margin-top: 12px; }
+
+footer { background: var(--ink); color: var(--paper); padding-block: 56px; }
+footer h2 { margin-bottom: 16px; }
+footer a { display: inline-block; padding-block: 9px; margin-right: 28px; overflow-wrap: anywhere; }
+
+/* Phones */
+@media (max-width: 720px) {
+  .hero, .projects, .columns, .job { grid-template-columns: 1fr; }
+  .hero { gap: 0; }
+  .hero-text { padding-block: 28px 32px; }
+  .hero svg { max-width: 380px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
