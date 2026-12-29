@@ -95,7 +95,7 @@ if (toggle) {
   for (const i of items) i.addEventListener("toggle", label);
 }
 
-// "By category / By organisation" switch (Experience page)
+// "By organisation / By category" switch (Experience page)
 const viewSwitch = document.getElementById("view-switch");
 if (viewSwitch) {
   const list = document.getElementById("experience-list");
@@ -161,5 +161,6 @@ if (viewSwitch) {
   }
 
   for (const b of buttons) b.addEventListener("click", () => show(b.dataset.view));
+  show("organisation"); // the view the page opens in
   viewSwitch.hidden = false;
 }
