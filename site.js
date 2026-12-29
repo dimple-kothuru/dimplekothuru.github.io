@@ -86,7 +86,7 @@ openLinked();
 // "Open all" button (Experience page)
 const toggle = document.getElementById("toggle-all");
 if (toggle) {
-  const items = [...document.querySelectorAll(".item")];
+  const items = [...document.querySelectorAll("details.item")];
   const label = () => { toggle.textContent = items.every(i => i.open) ? "Close all" : "Open all"; };
   toggle.addEventListener("click", () => {
     const open = !items.every(i => i.open);
