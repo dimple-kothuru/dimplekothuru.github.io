@@ -105,10 +105,19 @@ if (viewSwitch) {
     return {
       item, sub,
       start: item.dataset.start,
+      dates: item.querySelector(".date").textContent, // such as "Mar 2025 to Feb 2026"
       category: item.closest(".group").querySelector("h2").textContent,
       organisation: sub.textContent
     };
   });
+
+  // Years covered by a set of roles, such as "2025 to 2026" or "2026 to present"
+  function years(members) {
+    const from = Math.min(...members.map(role => Number(role.start.slice(0, 4))));
+    if (members.some(role => role.dates.endsWith("present"))) return `${from} to present`;
+    const to = Math.max(...members.map(role => Number(role.dates.slice(-4))));
+    return from === to ? String(from) : `${from} to ${to}`;
+  }
 
   function show(view) {
     const other = view === "category" ? "organisation" : "category";
@@ -119,14 +128,31 @@ if (viewSwitch) {
     }
     list.replaceChildren(...[...groups].map(([name, members]) => {
       const group = document.createElement("div");
-      const heading = document.createElement("h2");
+      const heading = document.createElement("div");
+      const title = document.createElement("h2");
       const items = document.createElement("div");
       group.className = "group";
-      heading.textContent = name;
+      heading.className = "heading";
+      title.textContent = name;
+      heading.append(title);
+      if (view === "organisation") {
+        const subtitle = document.createElement("p");
+        subtitle.className = "years";
+        subtitle.textContent = years(members);
+        heading.append(subtitle);
+        items.className = "timeline";
+      }
       members.sort((a, b) => b.start.localeCompare(a.start)); // newest first
       for (const role of members) {
         role.sub.textContent = role[other]; // the heading already shows the rest
-        items.append(role.item);
+        if (view === "organisation") {
+          const stop = document.createElement("div"); // holds the circle and line
+          stop.className = "stop";
+          stop.append(role.item);
+          items.append(stop);
+        } else {
+          items.append(role.item);
+        }
       }
       group.append(heading, items);
       return group;

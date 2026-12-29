@@ -143,7 +143,36 @@ summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 .group { display: grid; grid-template-columns: 260px 1fr; gap: 8px 48px; }
 .group + .group { margin-top: 56px; }
-.group > h2 { font-size: 25px; padding-top: 20px; }
+.heading h2 { font-size: 25px; }
+.group > h2, .heading { font-size: 25px; padding-top: 20px; }
+
+.years { font-size: 16px; line-height: 1.4; color: var(--muted); margin-top: 6px; }
+
+/* Organisation view: a circle for each role, joined by a line */
+.stop { position: relative; padding-left: 40px; }
+.stop .item { border: 0; }
+.stop::before {
+  box-sizing: border-box;
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 24px;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--main);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 33px;
+  bottom: -33px;
+  width: 4px;
+  background: var(--main);
+}
 
 /* Links on the home page */
 .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
@@ -167,7 +196,7 @@ footer a { padding-block: 9px; }
 @media (max-width: 800px) {
   .stages, .group, .facts, .links { grid-template-columns: 1fr; }
   .group { margin-top: 32px; }
-  .group > h2 { padding: 0 0 12px; }
+  .group > h2, .heading { padding: 0 0 12px; }
   .intro { min-height: 0; padding-block: 28px 0; }
   .plane { position: static; transform: none; width: 118%; margin: -12px -4% -40px -4%; }
 }
