@@ -14,21 +14,25 @@
 </head>
 <body>
 
-  <!-- ===== TOP OF THE PAGE ===== -->
+  <!-- Menu: the same on every page, stays at the top while scrolling -->
+  <nav class="menu" aria-label="Main">
+    <div class="wrap">
+      <a class="home" href="index.html" aria-current="page"><span class="wide">Dimple Kothuru</span><span class="narrow">Home</span></a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
   <header class="top">
     <div class="wrap">
-      <nav aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
       <div class="intro">
         <h1>Dimple<br>Kothuru</h1>
         <p>Aerospace engineering student at Monash University. I design, analyse and build aircraft and rocket components.</p>
         <div class="buttons">
           <a class="button solid" href="resume.pdf">View resume</a>
-          <a class="button" href="https://linkedin.com/in/dimple-kothuru/">LinkedIn</a>
+          <a class="button" href="projects.html">See projects</a>
         </div>
       </div>
     </div>
@@ -50,250 +54,22 @@
   </header>
 
   <main>
-    <!-- ===== PROJECT 1: UAV ===== -->
-    <section id="projects">
-      <div class="wrap">
-        <div class="project-head">
-          <div>
-            <h2>Fixed-wing UAV</h2>
-            <p class="muted">Monash Uncrewed Aerial Systems (MUAS), 2026</p>
-          </div>
-          <p class="lead">I took a fixed-wing aircraft from concept to detailed CAD, then fabricated flight-ready components.</p>
-        </div>
-        <figure>
-          <!-- Upload a photo named uav.jpg and it replaces this drawing by itself -->
-          <div class="picture">
-            <img class="photo" src="uav.jpg" alt="Fixed-wing UAV">
-            <svg class="drawing" viewBox="30 50 1070 390" role="img" aria-label="Line drawing of a fixed-wing aircraft from above, the front and the side">
-              <g fill="#fff" stroke="#1c1512" stroke-width="2.5" stroke-linejoin="round">
-                <g transform="translate(300 200) scale(.6)" stroke-width="4"><path d="M0 -52L200 -48L392 -22Q404 -18 402 -6L398 20L200 40L0 44L-200 40L-398 20L-402 -6Q-404 -18 -392 -22L-200 -48Z"/><path d="M0 206L108 216Q118 220 116 230L114 250L0 256L-114 250L-116 230Q-118 220 -108 216Z"/><path d="M0 -150C20 -150 27 -118 28 -80L26 60C22 130 11 190 9 262H-9C-11 190 -22 130 -26 60L-28 -80C-27 -118 -20 -150 0 -150Z"/><path fill="none" d="M150 41V12H310V29M-150 41V12H-310V29M-62 -156H62"/></g>
-                <g transform="translate(840 120)"><path d="M-3 -56H3V0H-3Z"/><path d="M-70 -9H70V-5H-70Z"/><path d="M-241 -20L0 -4L241 -20V-15L0 9L-241 -15Z"/><circle r="18"/><path d="M-37 -2H37V2H-37Z"/><circle r="5" fill="#1c1512"/></g>
-                <g transform="translate(715 310) scale(.85)" stroke-width="2.9"><path d="M225 -8L262 -66H290L284 -8Z"/><path d="M0 0C4 -18 40 -22 75 -22L160 -20L290 -8V4L160 18C90 22 6 22 0 0Z"/><path d="M75 -10Q80 -17 100 -16L172 -8Q100 -4 75 -10Z"/><path d="M250 -4Q254 -9 262 -8L290 -4V-1H256Z"/><path d="M-6 -40H-1V40H-6Z"/></g>
-              </g>
-              <g fill="none" stroke="#d93c0b" stroke-width="1.5" stroke-dasharray="14 5 3 5"><path d="M300 84V380M580 120H1100M690 310H1000"/></g>
-              <g fill="#1c1512" font-size="20" font-weight="600" text-anchor="middle"><text x="300" y="425">Top</text><text x="840" y="190">Front</text><text x="840" y="390">Side</text></g>
-            </svg>
-          </div>
-          <figcaption class="uav-caption">Generic fixed-wing layout, for illustration.</figcaption>
-        </figure>
-        <div class="stages">
-          <div>
-            <h3>Design</h3>
-            <p>Balanced aerodynamic performance, structural requirements and manufacturability, from first concept to detailed CAD.</p>
-          </div>
-          <div>
-            <h3>Analysis</h3>
-            <p>Ran CFD and FEA in Ansys Workbench to evaluate and optimise aircraft components.</p>
-          </div>
-          <div>
-            <h3>Fabrication</h3>
-            <p>Made flight-ready components with composite layups, metal fabrication, additive manufacturing, milling and turning.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PROJECT 2: NOSE CONES ===== -->
-    <section class="cones">
-      <div class="wrap">
-        <div class="project-head">
-          <div>
-            <h2>Rocket nose cones</h2>
-            <p>Monash High Powered Rocketry (MHPR), 2025 to 2026</p>
-          </div>
-          <p class="lead">I compared ogive and von Kármán profiles across multiple fineness ratios for a 10,000&nbsp;ft target apogee, using Creo, CFD and trajectory simulations in Python, C# and Cython.</p>
-        </div>
-        <div>
-          <div class="panel">
-            <div class="controls">
-              <label for="fineness">Fineness ratio (length to diameter): <span id="ratio" class="nowrap">4.0 to 1</span></label>
-              <input id="fineness" type="range" min="2" max="6" step="0.1" value="4">
-            </div>
-            <svg viewBox="50 0 850 160" role="img" aria-label="Ogive and von Kármán nose cones drawn over each other">
-              <path id="ogive" fill="#ffc3ac"/>
-              <path id="karman" fill="none" stroke="#1c1512" stroke-width="3" stroke-linejoin="round"/>
-            </svg>
-            <p class="note">True proportions</p>
-            <svg class="profile" viewBox="0 0 850 250" role="img" aria-label="Upper edge of both shapes, stretched to show how they differ">
-              <path id="ogive-half" fill="#ffc3ac"/>
-              <path id="karman-half" fill="none" stroke="#1c1512" stroke-width="3" stroke-linejoin="round"/>
-            </svg>
-            <p class="note">Upper half, tip to base, with the height stretched to show the difference</p>
-            <div class="facts">
-              <div>
-                <h3><span class="swatch"></span>Ogive</h3>
-                <p>An arc of a circle that meets the rocket body smoothly.</p>
-              </div>
-              <div>
-                <h3><span class="swatch line"></span>von Kármán</h3>
-                <p>A curve derived to minimise wave drag for a given length and diameter.</p>
-              </div>
-            </div>
-            <p class="result" id="result" aria-live="polite"></p>
-            <p class="note">Calculated from the shape equations alone. These are not CFD results from the project.</p>
-          </div>
-          <!-- Upload a photo named nosecone.jpg and it appears here by itself -->
-          <img class="photo" src="nosecone.jpg" alt="Rocket nose cone">
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== EXPERIENCE ===== -->
-    <section id="experience">
-      <div class="wrap">
-        <h2>Experience</h2>
-        <div class="group">
-          <h3>Engineering</h3>
-          <div>
-          <article class="job">
-            <div>
-              <h3>Aerostructures Engineer</h3>
-              <p class="muted">Monash Uncrewed Aerial Systems (MUAS)</p>
-            </div>
-            <p class="date">Mar 2026 to present</p>
-            <ul>
-              <li>Designed a fixed-wing UAV from concept to detailed CAD, balancing aerodynamic performance, structural requirements and manufacturability.</li>
-              <li>Performed CFD and FEA using Ansys Workbench to evaluate and optimise aircraft components.</li>
-              <li>Fabricated flight-ready components using composite layups, metal fabrication, additive manufacturing, milling and turning.</li>
-            </ul>
-          </article>
-          <article class="job">
-            <div>
-              <h3>Dynamics Engineer</h3>
-              <p class="muted">Monash High Powered Rocketry (MHPR)</p>
-            </div>
-            <p class="date">Mar 2025 to Feb 2026</p>
-            <ul>
-              <li>Developed and analysed rocket nose cone geometries in Creo and CFD to optimise aerodynamic performance.</li>
-              <li>Compared ogive and von Kármán profiles across multiple fineness ratios for a 10,000&nbsp;ft target apogee.</li>
-              <li>Analysed CFD results and ran trajectory simulations using Python, C# and Cython to validate aerodynamic design decisions.</li>
-            </ul>
-          </article>
-          </div>
-        </div>
-        <div class="group">
-          <h3>Leadership and professional</h3>
-          <div>
-          <article class="job">
-            <div>
-              <h3>People and Culture Manager</h3>
-              <p class="muted">Monash Uncrewed Aerial Systems (MUAS)</p>
-            </div>
-            <p class="date">Jul 2026 to present</p>
-            <ul>
-              <li>Planned formal team events, including Alumni Night, coordinating catering, presentations and networking.</li>
-              <li>Hosted team-wide social activities to facilitate connections across team sections.</li>
-              <li>Managed formal and informal escalations regarding member conduct and breaches of the team code of conduct.</li>
-            </ul>
-          </article>
-          <article class="job">
-            <div>
-              <h3>Co-founder and Senior Tutor</h3>
-              <p class="muted">CBN Academy</p>
-            </div>
-            <p class="date">Nov 2025 to present</p>
-            <ul>
-              <li>Developed maths and science course materials, structured curricula and mock examinations for competitive entrance exams.</li>
-              <li>Managed the marketing, advertisements and signage for the business.</li>
-              <li>Liaised client communication across the academy.</li>
-            </ul>
-          </article>
-          <article class="job">
-            <div>
-              <h3>Team Safety Representative</h3>
-              <p class="muted">Monash High Powered Rocketry (MHPR)</p>
-            </div>
-            <p class="date">Aug 2025 to Mar 2026</p>
-            <ul>
-              <li>Managed Risk Assessments, Emergency Response Management Plans and Safe Work Instructions.</li>
-            </ul>
-          </article>
-          <article class="job">
-            <div>
-              <h3>Entrepreneur</h3>
-              <p class="muted">Lumin Keys</p>
-            </div>
-            <p class="date">Feb 2023 to Oct 2024</p>
-            <ul>
-              <li>Designed, built and sold custom mechanical keyboards.</li>
-              <li>Managed customer relationships, orders and business operations.</li>
-            </ul>
-          </article>
-          </div>
-        </div>
-        <div class="group">
-          <h3>Community</h3>
-          <div>
-          <article class="job">
-            <div>
-              <h3>Secretary and Treasurer</h3>
-              <p class="muted">Spark Engineering Camp (volunteer through YWB)</p>
-            </div>
-            <p class="date">Oct 2024 to Aug 2025</p>
-            <ul>
-              <li>Managed the 2025 camp budget and monitored cash flow for the home branch.</li>
-              <li>Coordinated meetings and maintained records of executive operations and camp planning.</li>
-            </ul>
-          </article>
-          <article class="job">
-            <div>
-              <h3>Mechanical Engineering Mentor</h3>
-              <p class="muted">Melbourne Robocats, FIRST Robotics Competition</p>
-            </div>
-            <p class="date">Oct 2024 to Jun 2025</p>
-            <ul>
-              <li>Mentored an all-girls robotics team in mechanical design, fabrication and engineering problem-solving.</li>
-            </ul>
-          </article>
-          <article class="job">
-            <div>
-              <h3>Group Staff</h3>
-              <p class="muted">Spark Engineering Camp (volunteer through YWB)</p>
-            </div>
-            <p class="date">Mar 2024 to Aug 2024</p>
-            <ul>
-              <li>Led a diverse group of students through a six-day residential STEM camp, promoting engagement with engineering and tertiary education pathways.</li>
-            </ul>
-          </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SKILLS AND EDUCATION ===== -->
-    <section id="skills" class="tint">
-      <div class="wrap columns">
-        <div>
-          <h2>Skills</h2>
-          <dl>
-            <div><dt>CAD</dt><dd>SolidWorks (CSWA), Creo, Ansys SpaceClaim, Onshape</dd></div>
-            <div><dt>CFD</dt><dd>Ansys Fluent, Flow5</dd></div>
-            <div><dt>FEA</dt><dd>Ansys Workbench</dd></div>
-            <div><dt>Manufacturing</dt><dd>Manual milling and turning, composite layups, 3D printing, laser cutting, hand tools</dd></div>
-          </dl>
-        </div>
-        <div>
-          <h2>Education</h2>
-          <dl>
-            <div><dt>Bachelor of Aerospace Engineering (Honours)</dt><dd><span class="muted">Monash University, Jan 2024 to Dec 2028</span><br>Aerodynamics, Thermo and Gas Dynamics, Engineering Design, Solid Mechanics, Aerospace Propulsion, Modelling and Control</dd></div>
-            <div><dt>SOLIDWORKS CAD Design Associate (CSWA)</dt><dd class="muted">Dassault Systèmes, May 2025</dd></div>
-            <div><dt>IC281 Monash Motorsport Industry Skills Course</dt><dd><span class="muted">Chisholm TAFE, Jan 2026</span><br>Manual milling, turning, metrology and engineering hand tools</dd></div>
-          </dl>
-        </div>
+    <section>
+      <div class="wrap links">
+        <a href="projects.html#uav"><strong>Fixed-wing UAV</strong><span>Concept to detailed CAD, CFD and FEA, and flight-ready components at Monash Uncrewed Aerial Systems (MUAS).</span></a>
+        <a href="projects.html#nose-cones"><strong>Rocket nose cones</strong><span>Ogive and von Kármán profiles compared for a 10,000&nbsp;ft target apogee at Monash High Powered Rocketry (MHPR).</span></a>
+        <a href="experience.html"><strong>Experience</strong><span>Engineering, leadership and community roles.</span></a>
+        <a href="skills.html"><strong>Skills and education</strong><span>CAD, CFD, FEA and manufacturing, plus my Monash degree and certifications.</span></a>
       </div>
     </section>
   </main>
 
-  <!-- ===== CONTACT ===== -->
-  <footer id="contact">
+  <footer>
     <div class="wrap">
-      <h2>Contact</h2>
-      <p>Get in touch by email or LinkedIn.</p>
-      <div class="buttons">
-        <a class="button solid" href="mailto:dimple.kothuru@gmail.com">dimple.kothuru@gmail.com</a>
-        <a class="button" href="https://linkedin.com/in/dimple-kothuru/">LinkedIn</a>
-        <a class="button" href="resume.pdf">Resume</a>
-      </div>
+      <span>Dimple Kothuru</span>
+      <a href="mailto:dimple.kothuru@gmail.com">dimple.kothuru@gmail.com</a>
+      <a href="https://linkedin.com/in/dimple-kothuru/">LinkedIn</a>
+      <a href="resume.pdf">Resume</a>
     </div>
   </footer>
 
