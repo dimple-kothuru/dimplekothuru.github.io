@@ -141,8 +141,18 @@ summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .big .body { max-width: none; padding-bottom: 56px; }
 .big .lead { margin-bottom: 32px; }
 
-.group { display: grid; grid-template-columns: 260px 1fr; gap: 8px 48px; }
-.group + .group { margin-top: 56px; }
+/* Each category or organisation sits in its own shaded box */
+.group {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 8px 48px;
+  padding: 20px 36px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.group + .group { margin-top: 28px; }
+.group .item:first-child { border-top: 0; }
+.group .item:last-child { border-bottom: 0; }
 .heading h2 { font-size: 25px; }
 .group > h2, .heading { font-size: 25px; padding-top: 20px; }
 
@@ -195,8 +205,9 @@ footer a { padding-block: 9px; }
 /* Tablets and phones */
 @media (max-width: 800px) {
   .stages, .group, .facts, .links { grid-template-columns: 1fr; }
-  .group { margin-top: 32px; }
-  .group > h2, .heading { padding: 0 0 12px; }
+  .group { padding: 24px 20px 12px; }
+  .group + .group { margin-top: 20px; }
+  .group > h2, .heading { padding: 0 0 4px; }
   .intro { min-height: 0; padding-block: 28px 0; }
   .plane { position: static; transform: none; width: 118%; margin: -12px -4% -40px -4%; }
 }
