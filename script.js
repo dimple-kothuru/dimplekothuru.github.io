@@ -1,6 +1,6 @@
-// Nose cone comparison: draws both shapes and compares their geometry.
-{
-  const slider = document.getElementById("fineness");
+// Nose cone comparison (Projects page): draws both shapes and compares their geometry.
+const slider = document.getElementById("fineness");
+if (slider) {
   const STEPS = 400;
   const R = 0.5; // body radius, in body diameters
 
@@ -70,4 +70,27 @@ for (const photo of document.querySelectorAll(".photo")) {
   const show = () => photo.parentElement.classList.add("has-photo");
   if (photo.complete && photo.naturalWidth) show();
   else photo.addEventListener("load", show);
+}
+
+// Links such as projects.html#nose-cones open that item.
+function openLinked() {
+  const item = location.hash && document.getElementById(location.hash.slice(1));
+  if (item && item.matches("details")) {
+    item.open = true;
+    item.scrollIntoView({ behavior: "instant" });
+  }
+}
+addEventListener("hashchange", openLinked);
+openLinked();
+
+// "Open all" button (Experience page)
+const toggle = document.getElementById("toggle-all");
+if (toggle) {
+  const items = [...document.querySelectorAll(".item")];
+  const label = () => { toggle.textContent = items.every(i => i.open) ? "Close all" : "Open all"; };
+  toggle.addEventListener("click", () => {
+    const open = !items.every(i => i.open);
+    for (const i of items) i.open = open;
+  });
+  for (const i of items) i.addEventListener("toggle", label);
 }
