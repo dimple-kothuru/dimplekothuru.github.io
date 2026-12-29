@@ -99,6 +99,12 @@ if (toggle) {
 const viewSwitch = document.getElementById("view-switch");
 if (viewSwitch) {
   const list = document.getElementById("experience-list");
+  // Order of the boxes in the organisation view. Any organisation not listed goes last.
+  const ORDER = ["Monash Uncrewed", "Monash High Powered", "CBN Academy", "Spark Engineering", "Lumin Keys", "Melbourne Robocats"];
+  const place = name => {
+    const i = ORDER.findIndex(start => name.startsWith(start));
+    return i < 0 ? ORDER.length : i;
+  };
   const buttons = [...viewSwitch.querySelectorAll("button")];
   const roles = [...list.querySelectorAll(".item")].map(item => {
     const sub = item.querySelector(".sub");
@@ -126,7 +132,9 @@ if (viewSwitch) {
       if (!groups.has(role[view])) groups.set(role[view], []);
       groups.get(role[view]).push(role);
     }
-    list.replaceChildren(...[...groups].map(([name, members]) => {
+    const ordered = [...groups];
+    if (view === "organisation") ordered.sort(([a], [b]) => place(a) - place(b));
+    list.replaceChildren(...ordered.map(([name, members]) => {
       const group = document.createElement("div");
       const heading = document.createElement("div");
       const title = document.createElement("h2");
