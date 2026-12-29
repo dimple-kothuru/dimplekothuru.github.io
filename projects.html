@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Dimple Kothuru</title>
+  <meta name="description" content="Fixed-wing UAV and rocket nose cone projects by Dimple Kothuru.">
+  <meta property="og:title" content="Projects | Dimple Kothuru">
+  <meta property="og:description" content="Fixed-wing UAV and rocket nose cone projects by Dimple Kothuru.">
+  <meta name="theme-color" content="#ff5c26">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff5c26'/%3E%3Cpath d='M16 4C21 10 22 17 22 28H10C10 17 11 10 16 4Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+  <!-- Menu: the same on every page, stays at the top while scrolling -->
+  <nav class="menu" aria-label="Main">
+    <div class="wrap">
+      <a class="home" href="index.html"><span class="wide">Dimple Kothuru</span><span class="narrow">Home</span></a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <header class="band">
+    <div class="wrap">
+      <h1>Projects</h1>
+      <p>Select a project to open or close it.</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap big">
+          <details class="item" id="uav" open>
+            <summary>
+              <span class="title">Fixed-wing UAV</span>
+              <span class="sub">Monash Uncrewed Aerial Systems (MUAS)</span>
+              <span class="date">2026</span>
+            </summary>
+            <div class="body">
+              <p class="lead">I took a fixed-wing aircraft from concept to detailed CAD, then fabricated flight-ready components.</p>
+<figure>
+          <!-- Upload a photo named uav.jpg and it replaces this drawing by itself -->
+          <div class="picture">
+            <img class="photo" src="uav.jpg" alt="Fixed-wing UAV">
+            <svg class="drawing" viewBox="30 50 1070 390" role="img" aria-label="Line drawing of a fixed-wing aircraft from above, the front and the side">
+              <g fill="#fff" stroke="#1c1512" stroke-width="2.5" stroke-linejoin="round">
+                <g transform="translate(300 200) scale(.6)" stroke-width="4"><path d="M0 -52L200 -48L392 -22Q404 -18 402 -6L398 20L200 40L0 44L-200 40L-398 20L-402 -6Q-404 -18 -392 -22L-200 -48Z"/><path d="M0 206L108 216Q118 220 116 230L114 250L0 256L-114 250L-116 230Q-118 220 -108 216Z"/><path d="M0 -150C20 -150 27 -118 28 -80L26 60C22 130 11 190 9 262H-9C-11 190 -22 130 -26 60L-28 -80C-27 -118 -20 -150 0 -150Z"/><path fill="none" d="M150 41V12H310V29M-150 41V12H-310V29M-62 -156H62"/></g>
+                <g transform="translate(840 120)"><path d="M-3 -56H3V0H-3Z"/><path d="M-70 -9H70V-5H-70Z"/><path d="M-241 -20L0 -4L241 -20V-15L0 9L-241 -15Z"/><circle r="18"/><path d="M-37 -2H37V2H-37Z"/><circle r="5" fill="#1c1512"/></g>
+                <g transform="translate(715 310) scale(.85)" stroke-width="2.9"><path d="M225 -8L262 -66H290L284 -8Z"/><path d="M0 0C4 -18 40 -22 75 -22L160 -20L290 -8V4L160 18C90 22 6 22 0 0Z"/><path d="M75 -10Q80 -17 100 -16L172 -8Q100 -4 75 -10Z"/><path d="M250 -4Q254 -9 262 -8L290 -4V-1H256Z"/><path d="M-6 -40H-1V40H-6Z"/></g>
+              </g>
+              <g fill="none" stroke="#d93c0b" stroke-width="1.5" stroke-dasharray="14 5 3 5"><path d="M300 84V380M580 120H1100M690 310H1000"/></g>
+              <g fill="#1c1512" font-size="20" font-weight="600" text-anchor="middle"><text x="300" y="425">Top</text><text x="840" y="190">Front</text><text x="840" y="390">Side</text></g>
+            </svg>
+          </div>
+          <figcaption class="uav-caption">Generic fixed-wing layout, for illustration.</figcaption>
+        </figure>
+<div class="stages">
+          <div>
+            <h3>Design</h3>
+            <p>Balanced aerodynamic performance, structural requirements and manufacturability, from first concept to detailed CAD.</p>
+          </div>
+          <div>
+            <h3>Analysis</h3>
+            <p>Ran CFD and FEA in Ansys Workbench to evaluate and optimise aircraft components.</p>
+          </div>
+          <div>
+            <h3>Fabrication</h3>
+            <p>Made flight-ready components with composite layups, metal fabrication, additive manufacturing, milling and turning.</p>
+          </div>
+        </div>
+            </div>
+          </details>
+          <details class="item" id="nose-cones">
+            <summary>
+              <span class="title">Rocket nose cones</span>
+              <span class="sub">Monash High Powered Rocketry (MHPR)</span>
+              <span class="date">2025 to 2026</span>
+            </summary>
+            <div class="body">
+              <p class="lead">I compared ogive and von Kármán profiles across multiple fineness ratios for a 10,000&nbsp;ft target apogee, using Creo, CFD and trajectory simulations in Python, C# and Cython.</p>
+<div>
+<div class="panel">
+            <div class="controls">
+              <label for="fineness">Fineness ratio (length to diameter): <span id="ratio" class="nowrap">4.0 to 1</span></label>
+              <input id="fineness" type="range" min="2" max="6" step="0.1" value="4">
+            </div>
+            <svg viewBox="50 0 850 160" role="img" aria-label="Ogive and von Kármán nose cones drawn over each other">
+              <path id="ogive" fill="#ffc3ac"/>
+              <path id="karman" fill="none" stroke="#1c1512" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <p class="note">True proportions</p>
+            <svg class="profile" viewBox="0 0 850 250" role="img" aria-label="Upper edge of both shapes, stretched to show how they differ">
+              <path id="ogive-half" fill="#ffc3ac"/>
+              <path id="karman-half" fill="none" stroke="#1c1512" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <p class="note">Upper half, tip to base, with the height stretched to show the difference</p>
+            <div class="facts">
+              <div>
+                <h3><span class="swatch"></span>Ogive</h3>
+                <p>An arc of a circle that meets the rocket body smoothly.</p>
+              </div>
+              <div>
+                <h3><span class="swatch line"></span>von Kármán</h3>
+                <p>A curve derived to minimise wave drag for a given length and diameter.</p>
+              </div>
+            </div>
+            <p class="result" id="result" aria-live="polite"></p>
+            <p class="note">Calculated from the shape equations alone. These are not CFD results from the project.</p>
+          </div>
+          <!-- Upload a photo named nosecone.jpg and it appears here by itself -->
+          <img class="photo" src="nosecone.jpg" alt="Rocket nose cone">
+</div>
+            </div>
+          </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Dimple Kothuru</span>
+      <a href="mailto:dimple.kothuru@gmail.com">dimple.kothuru@gmail.com</a>
+      <a href="https://linkedin.com/in/dimple-kothuru/">LinkedIn</a>
+      <a href="resume.pdf">Resume</a>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
