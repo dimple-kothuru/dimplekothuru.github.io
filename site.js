@@ -94,3 +94,46 @@ if (toggle) {
   });
   for (const i of items) i.addEventListener("toggle", label);
 }
+
+// "By category / By organisation" switch (Experience page)
+const viewSwitch = document.getElementById("view-switch");
+if (viewSwitch) {
+  const list = document.getElementById("experience-list");
+  const buttons = [...viewSwitch.querySelectorAll("button")];
+  const roles = [...list.querySelectorAll(".item")].map(item => {
+    const sub = item.querySelector(".sub");
+    return {
+      item, sub,
+      start: item.dataset.start,
+      category: item.closest(".group").querySelector("h2").textContent,
+      organisation: sub.textContent
+    };
+  });
+
+  function show(view) {
+    const other = view === "category" ? "organisation" : "category";
+    const groups = new Map();
+    for (const role of roles) {
+      if (!groups.has(role[view])) groups.set(role[view], []);
+      groups.get(role[view]).push(role);
+    }
+    list.replaceChildren(...[...groups].map(([name, members]) => {
+      const group = document.createElement("div");
+      const heading = document.createElement("h2");
+      const items = document.createElement("div");
+      group.className = "group";
+      heading.textContent = name;
+      members.sort((a, b) => b.start.localeCompare(a.start)); // newest first
+      for (const role of members) {
+        role.sub.textContent = role[other]; // the heading already shows the rest
+        items.append(role.item);
+      }
+      group.append(heading, items);
+      return group;
+    }));
+    for (const b of buttons) b.setAttribute("aria-pressed", b.dataset.view === view);
+  }
+
+  for (const b of buttons) b.addEventListener("click", () => show(b.dataset.view));
+  viewSwitch.hidden = false;
+}
